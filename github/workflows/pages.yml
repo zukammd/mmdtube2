@@ -1,0 +1,28 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+  schedule: [{cron: "0 18 * * 0"}]
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: {group: pages}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        id: pages
+      - run: python3 build.py
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - name: Save results to the repo
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          mkdir -p data && git add -A data site
+          git diff --cached --quiet || (git commit -m "Update data and site" && git pull --rebase && git push)
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+      - uses: actions/deploy-pages@v4

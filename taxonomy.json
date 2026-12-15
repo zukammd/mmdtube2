@@ -1,0 +1,9 @@
+{
+ "character": {"tags": {"Hatsune Miku": ["hatsune miku","初音ミク","miku"], "Kagamine Rin": ["kagamine rin","鏡音リン"], "Megurine Luka": ["megurine luka","巡音ルカ"]}},
+ "song": {"credit": ["song","music","bgm","曲"], "tags": {}},
+ "motion": {"credit": ["motion","モーション"], "tags": {}},
+ "stage": {"credit": ["stage","ステージ"], "tags": {}},
+ "resolution": {"tags": {"4K": ["4k","2160p"], "1080p": ["1080p","full hd"]}},
+ "watermark": {"tags": {"Non watermark": ["no watermark","non watermark"], "Watermark": []}},
+ "wallpaper": {"tags": {"Wallpaperable": ["wallpaper engine"]}}
+}
